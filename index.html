@@ -86,6 +86,14 @@ ol.t{margin:8px 0 0;padding-left:1.25em}ol.t li{margin-bottom:7px}
 dl{margin:16px 0 0}dt{font-weight:700;font-size:16px;border-top:1px solid var(--line);padding-top:11px}dd{margin:2px 0 13px;color:var(--soft);font-size:15px}dd b,.rank span b,.flow p b{color:var(--ink)}
 footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margin-top:8px}
 @media(max-width:600px){.stage button{font-size:15px;padding:6px 2px}.stage button span{font-size:13px;line-height:1.2}.stack thead{display:none}.stack tr{display:grid;border-top:1px solid var(--line);padding-block:10px}.stack th,.stack td{border:0;padding:2px 0}}
+.sets{display:grid;gap:22px 26px;margin-top:20px}@media(min-width:760px){.sets{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.set{border:2px solid var(--s1);border-radius:10px;padding:0 18px 16px}.set.s2{border:6px double var(--s2)}
+.sh{display:flex;gap:14px;align-items:center;margin:0 -18px 14px;padding:12px 18px;background:var(--s1);color:#16181b;border-radius:7px 7px 0 0}.s2 .sh{background:var(--s2);border-radius:3px 3px 0 0}
+.sh b{display:block;font-size:20px;line-height:1.3}.sh small{display:block;font-size:14px;line-height:1.4}.rn{flex:none;min-width:52px;height:52px;border-radius:8px;background:#16181b;color:#fff;display:grid;place-items:center;font:700 28px/1 Georgia,"Times New Roman",serif}
+.set h3{font-size:16px;margin:14px 0 2px}.set p{font-size:15px}.sl{list-style:none;margin:0;padding:0}.sl li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;border-top:1px solid var(--line)}.sl li>span{font-weight:700;font-size:15px}
+.sl button{display:flex;gap:11px;align-items:center;text-align:left;background:none;border:0;padding:7px 0;min-height:44px}.sl button:hover b{color:var(--acc)}.sl small{display:block;font-size:14px;color:var(--soft);line-height:1.4}
+.s1 .sl .no{background:var(--s1);color:#16181b}.s2 .sl .no{background:var(--s2);color:#16181b}
+.com{margin-top:22px;padding:14px 18px;border:2px dashed var(--line);border-radius:10px;display:grid;gap:4px 18px;font-size:15px}@media(min-width:760px){.com{grid-template-columns:max-content minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -93,7 +101,7 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 <h1>단검 차율라 안내서</h1>
 <p>많이 때려서 부패를 쌓고, 차율라의 전령으로 한 번에 터뜨려요. 단계를 누르면 지도, 장비, 스킬이 같이 바뀌어요.</p>
 <p class="char"><a class="go" href="https://poe.ninja/ko/poe2/profile/GomDoReeeeeeeeeeeeeeeee-4404/conquerorsofwraeclast/character/%EA%B3%B0%EB%8F%8C%EC%8A%A4%ED%82%A4%EC%9D%B4" target="_blank" rel="noopener noreferrer">캐릭터 보기 (poe.ninja)</a><span>게임에서 캐릭터 선택 화면에 나갔다 오면 몇 분 안에 새 장비로 바뀌어요.</span></p>
-<nav class="jump" aria-label="바로 가기"><a href="#dps">유효 옵션</a><a href="#mapS">패시브</a><a href="#ascS">전직</a><a href="#order">찍는 순서</a><a href="#gear">장비</a><a href="#skills">스킬</a><a href="#play">조작</a><a href="#help">안 될 때</a></nav>
+<nav class="jump" aria-label="바로 가기"><a href="#dps">유효 옵션</a><a href="#mapS">패시브</a><a href="#sets">무기 1번·2번</a><a href="#ascS">전직</a><a href="#order">찍는 순서</a><a href="#gear">장비</a><a href="#skills">스킬</a><a href="#play">조작</a><a href="#help">안 될 때</a></nav>
 </div></header>
 <nav class="stage" aria-label="단계 고르기"><div class="in" id="stages"></div></nav>
 <section class="band mapband" id="mapS"><div class="in mapgrid">
@@ -108,6 +116,7 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 </div>
 <div class="todo"><h2 id="todoT"></h2><ul id="todo"></ul><div id="next"></div><div class="pts" id="pts"></div></div>
 </div></section>
+<section class="band top" id="sets"><div class="in" id="setB"></div></section>
 <section class="band pale" id="ascS"><div class="in">
 <h2>전직은 이 순서로 2포인트씩</h2>
 <p>작은 칸을 먼저 찍고 같은 번호의 큰 칸을 찍어요.</p>
@@ -179,7 +188,7 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 <div><h3>보스 잡을 때</h3><ol class="t"><li>전쟁 깃발을 꽂을 수 있으면 먼저 꽂아요. 공격 속도가 올라서 칼날이 더 빨리 모여요.</li><li>연막, 칼날 선회, 칼날 소용돌이 순서로 써요. <b>칼날이 20개쯤에서 안 늘면 칼날 선회를 한 번 더</b> 쓰고 이어서 모아요. 40개를 넘기면 돼요.</li><li>보스 생명력이 5%쯤 빠지면 저주받은 자의 속삭임, 절망을 차례로 써요.</li><li>연막으로 다시 숨어서 몽상가의 진노로 터뜨려요.</li></ol></div>
 </div>
 <h3 style="margin-top:26px">무기 세트</h3>
-<p>차율라의 전령과 저주받은 자의 속삭임만 세트 2, 나머지는 세트 1이에요. 자애를 사기 전에는 장비 창의 세트 표시(I)를 오른쪽 클릭해서 단검 두 개를 두 세트에서 같이 써요.</p>
+<p>때리는 스킬은 세트 I, 터뜨리는 스킬은 세트 II예요. 단계마다 뭘 넣는지는 위의 <a href="#sets">무기 1번과 2번</a>에 모아 뒀어요.</p>
 </div></section>
 <section class="band pale" id="quest"><div class="in">
 <h2>캠페인에서 놓치면 아쉬운 것</h2>
@@ -192,7 +201,7 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 <h2>뭔가 이상할 때</h2>
 <div class="cols two">
 <dl style="margin-top:0"><dt>스킬이 회색이에요</dt><dd>능력치가 모자라거나 단검을 안 든 거예요. 스킬에 마우스를 올려 모자란 능력치를 보고, 능력치 칸이나 반지, 목걸이에서 채워요.</dd><dt>칼날이 너무 천천히 모여요</dt><dd>공격 한 번에 칼날이 하나씩 모여서, 공격 속도가 곧 모으는 속도예요. 13번 깊은 무아지경을 찍고, 단검을 바꿀 때도 공격 속도부터 봐요. 버튼은 짧게 끊지 말고 쭉 눌러요. 꿰뚫기를 하나 더 뽑는 확률 칸은 찍지 마세요. 칼날이 2개가 되지 않고 센 칼날 1개로 합쳐져요.</dd><dt>칼날이 20개쯤에서 멈춰요</dt><dd>적 하나에 꿰뚫기는 20개까지만 박혀요. 다 뽑아 쓴 거니까 칼날 선회로 다시 박아요.</dd><dt>터뜨려도 약해요</dt><dd>때린 횟수가 부족한 거예요. 칼날 소용돌이를 더 오래 돌리고, 치명적인 전령과 카오스 조율이 차율라의 전령에 끼워져 있는지 봐요.</dd></dl>
-<dl style="margin-top:0"><dt>몽상가의 진노가 안 보여요</dt><dd>차율라의 전령 안에 같이 들어 있어요. 스킬 창에서 전령을 켜고 단축키에 놓아요. 그래도 없으면 전직 칸을 빼고, 나갔다 들어와서 다시 찍어요.</dd><dt>자애를 꼈는데 점화가 안 걸려요</dt><dd>위축되는 분해를 아직 안 뺐거나, 전령이나 몽상가의 진노 가운데 하나가 세트 1에 있는 거예요.</dd></dl>
+<dl style="margin-top:0"><dt>몽상가의 진노가 안 보여요</dt><dd>차율라의 전령 안에 같이 들어 있어요. 스킬 창에서 전령을 켜고 단축키에 놓아요. 그래도 없으면 전직 칸을 빼고, 나갔다 들어와서 다시 찍어요.</dd><dt>자애를 꼈는데 점화가 안 걸려요</dt><dd>위축되는 분해를 아직 안 뺐거나, 전령이나 몽상가의 진노 가운데 하나가 세트 I에 있는 거예요.</dd></dl>
 </div></div></section>
 <footer class="band pale"><div class="in">
 <p>기준 공략은 <a href="https://maxroll.gg/poe2/planner/721fh10j">Moxsy의 부패 차율라</a>(12월 28일 갱신)예요. 28번까지는 그 공략의 캠페인과 맵 트리, 자애 단계는 "T15's" 트리를 따랐고 시작 부분 2칸만 이미 찍은 길로 바꿨어요. 13~18번 순서는 무기 세트 포인트가 덜 들게 제가 정했어요.</p>
@@ -236,12 +245,16 @@ const OLDS={'원소 병기 I':'s1원소 공격 피해 20% 증폭','원소 병기
 const VT='맞는 횟수를 늘려 부패를 빨리 쌓는 스킬이에요. <b>칼날 선회로 단검을 박은 적이 6미터 안에 있어야</b> 칼날이 모이고, 최대 50개예요. 손을 떼도 칼날은 계속 돌아요. 30초 동안 새로 안 모으면 사라져요.';
 const GIFT={o:[24475,59759],t:'차율라의 선물',w:'맵에서',p:'카오스 저항이 2배가 되고 최대치도 10% 올라요. 물리 피해의 20%만큼 카오스 피해도 더 줘요. <b>투구 혼돈의 섬광은 카오스 저항을 0으로 고정하니</b> 그 전에 다른 투구로 바꿔요.'};
 const P={ASC4:[GIFT,GIFT,GIFT,{o:[36788,25781],t:'악몽의 진액',w:'44번 카오스 면역을 찍을 때 차율라의 선물과 바꿔요',p:'카오스 면역이면 카오스 저항이 필요 없어져요. 대신 카오스 피해로도 흡수가 돼서, 반지에 흡수 옵션이 있어야 해요.'}],
-key:'monk',stage:0,done:[1,2,3,4,5,6,7,8,9,10,11,12],w1:'무기 세트 1 (때리는 쪽)',w2:'무기 세트 2 (터뜨리는 쪽)',
+key:'monk',stage:0,done:[1,2,3,4,5,6,7,8,9,10,11,12],w1:'무기 세트 I (때리는 쪽)',w2:'무기 세트 II (터뜨리는 쪽)',
+SET:{r:['때리는 쪽','터뜨리는 쪽'],d:['칼날 선회와 칼날 소용돌이를 쓸 때 켜져요.','몽상가의 진노로 터뜨릴 때 켜져요.'],
+ w:[['단검 2개','세트 I과 같은 단검 2개'],['겨울의 추위 + 다른 단검','세트 I과 같은 단검 2개'],['겨울의 추위 + 다른 단검','세트 I과 같은 단검 2개'],['겨울의 추위 + 혼령 크리스','자애 + 붉은 부리']],
+ h:['단검 2개를 끼고, 장비 창 무기 칸 위의 세트 표시(I)를 오른쪽 클릭해요. 그러면 같은 단검을 두 세트에서 같이 써요.','단검 2개를 끼고, 장비 창 무기 칸 위의 세트 표시(I)를 오른쪽 클릭해요. 그러면 같은 단검을 두 세트에서 같이 써요.','단검 2개를 끼고, 장비 창 무기 칸 위의 세트 표시(I)를 오른쪽 클릭해요. 그러면 같은 단검을 두 세트에서 같이 써요.','이제 두 세트에 다른 단검을 껴요. 자애와 붉은 부리는 세트 II에만 끼워요.'],
+ n:['<b>지금 캐릭터(12월 28일 밤):</b> 세트 I은 비어 있고, 세트 II에는 9번만 있어요. <b>3, 4, 12번</b>과 <b>1, 5번</b>은 공통에 찍혀 있어요. 골드가 될 때 표대로 옮기면 8포인트가 돌아와요. 안 옮겨도 되지만 13번부터는 꼭 표대로 찍어요.','','','8, 11, 16, 28번은 한 번호 안에서도 세트가 갈려요. 옆에 적은 칸만 세트로 찍고 나머지는 공통이에요.']},
 o:'번호 순서대로 찍으면 길이 안 끊겨요. 누르면 지도에서 자리를 보여 주고, "찍었어요"를 체크하면 지도에서 흐려져요.',
 ST:[
  {b:'지금',s:'레벨 52~64',t:'캠페인 끝까지',lv:'세트 옮기기까지 하면 66포인트, 안 옮기면 74포인트로 다 찍어요.',l:[
-  '<b>13번 깊은 무아지경</b>부터 찍어요. 세트 1이 비어 있어서 세트 2에 쓴 만큼은 포인트가 안 들어요.',
-  '골드가 있으면 1번과 5번을 세트 2로, 3번과 4번을 세트 1로 옮겨요. <b>8포인트가 돌아와요.</b>',
+  '<b>13번 깊은 무아지경</b>부터 찍어요. 세트 I이 비어 있어서 세트 II에 쓴 만큼은 포인트가 안 들어요.',
+  '골드가 있으면 3, 4, 12번을 세트 I로, 1, 5번을 세트 II로 옮겨요. <b>8포인트가 돌아와요.</b>',
   '와카파누 섬의 카루이의 가르침 보상은 <b>방어도, 회피, 에너지 보호막 30%</b>로 받아요.',
   '화염 저항부터 75%로 맞춰요. 12월 29일에 58%였어요.']},
  {b:'맵 시작',s:'레벨 65~75',t:'맵에서는 버티는 힘부터',l:[
@@ -255,8 +268,8 @@ ST:[
    ['단검 피해 (3개)','37번 단검 속도 쪽으로 이어지니 빼도 페란두스 가보가 안 끊겨요.'],
    ['깊은 무아지경 앞길 (4개)','능력치 2개와 공격 속도 2개. 38번에서 이어져요. 깊은 무아지경은 남겨요.'],
    ['영체 수호와 일렁임 쪽 (6개)','회피 갑옷용이에요. 보호막 갑옷으로 바꿀 때 빼요.'],
-   ['세트 바꾸기: 1로 7개','부패의 사도와 그 앞 부패 3개, 페란두스 가보와 그 앞 단검 피해 1개, 사고의 차크라 앞 힘 1개'],
-   ['세트 바꾸기: 2로 3개, 공통으로 4개','얇은 얼음과 그 앞 냉기 피해, 전소 앞 능력치는 세트 2로. 지속되는 공포 쪽 4개는 공통으로 바꿔요.']]}}],
+   ['세트 I로 옮기기 (7개)','부패의 사도와 그 앞 부패 3개, 페란두스 가보와 그 앞 단검 피해 1개, 사고의 차크라 앞 힘 1개'],
+   ['세트 II로 옮기기 (3개), 공통으로 옮기기 (4개)','얇은 얼음과 그 앞 냉기 피해, 전소 앞 능력치는 세트 II로. 지속되는 공포 쪽 4개는 공통으로 바꿔요.']]}}],
 GEAR:[
  {t:'지금 장비: 부위마다 1엑잘이면 충분해요',p:'거쳐 가는 장비라 여기에 큰돈을 쓰지 마세요. 위에서부터 순서대로 채워요.',r:[
    ['단검 공격 속도','지금 2.04와 2.11이에요. 2.3 이상이 싸게 나오면 바꿔요. 피해와 치명타 숫자는 안 봐도 돼요.'],['원소 저항 75%','화염, 냉기, 번개. 반지와 장갑, 장화로 맞춰요.'],['생명력','저항이 같으면 생명력이 높은 쪽을 사요.'],['회피 + 에너지 보호막','갑옷과 투구는 두 가지가 같이 붙은 밑판으로.'],['정신력','목걸이나 갑옷에 30. 전쟁 깃발과 바람의 무희를 켜요.']],
@@ -270,8 +283,8 @@ GEAR:[
    ['자애, 약 430엑잘','공짜 점화가 붙어서 피해가 거의 2배가 돼요. 다른 비싼 물건보다 먼저예요.'],['저항 75%와 카오스 저항','등급이 높은 맵일수록 먼저 챙겨요.'],['에너지 보호막','29~34번이 보호막을 크게 늘려 줘서, 장비에 붙은 보호막도 값어치가 커져요.'],['이동 속도 30% 장화','파밍 속도가 달라져요.']],
   rows:[['단검','겨울의 추위 그대로. 혼령 크리스는 공격 속도와 스킬 레벨이 더 높은 게 싸게 나오면 교체','그대로'],['갑옷, 투구, 장화','에너지 보호막이 높은 것, 저항. 다음 단계에서도 그대로 써요','싼 것부터'],['반지 2개','저항 두 가지, 카오스 피해 % 증가','싼 것부터'],['목걸이','정신력 40 이상, 에너지 보호막, 저항','싼 것부터'],['주얼','에메랄드: 전령 피해 + 희귀 및 고유 적 피해. 자꾸 죽으면 사파이어: 에너지 보호막 최대치 + 카오스 피해','5엑잘 이하']]},
  {t:'자애 세팅 장비: 이 순서로 사요',p:'비싼 물건은 전부 여기에만 있어요. 가격은 12월 29일 poe.ninja 기준이에요.',r:[
-   ['자애 약 430엑잘, 붉은 부리 약 2엑잘','세트 2에 같이 껴요. 터뜨릴 때만 쓰는 칼이에요.'],['피의 정수 장갑, 약 16엑잘','생명력 흡수를 에너지 보호막 흡수로 바꿔 줘요.'],['네 번째 전직 바꾸기','44번 카오스 면역을 찍을 때 악몽의 진액으로. 때리면 에너지 보호막이 회복돼요.'],['겁쟁이의 유물 허리띠, 약 36엑잘','카오스 면역을 찍은 뒤에 사요.'],['우물의 심장 주얼, 약 350엑잘부터','"갑옷 에너지 보호막 증가"가 붙은 싼 것. 맨 마지막이에요.']],
-  rows:[['세트 1','겨울의 추위 + 혼령 크리스. 지금 쓰던 그대로','그대로'],['세트 2','자애 + 붉은 부리','432엑잘'],['갑옷, 투구, 장화','에너지 보호막이 제일 높은 것, 저항, 보호막 재충전 속도','벌리는 만큼'],['반지','<b>생명력 흡수</b>가 붙은 것 1개는 꼭. 전령은 무기를 안 쓰니 반지에 있어야 흡수돼요','벌리는 만큼'],['목걸이','정신력 45 이상, 에너지 보호막 최대치. 성유는 설계된 불길(진노 + 절망 + 고립)','벌리는 만큼'],['호신부','태동하는 희망. 보호막이 바로 다시 차요','약 54엑잘']]}],
+   ['자애 약 430엑잘, 붉은 부리 약 2엑잘','세트 II에 같이 껴요. 터뜨릴 때만 쓰는 칼이에요.'],['피의 정수 장갑, 약 16엑잘','생명력 흡수를 에너지 보호막 흡수로 바꿔 줘요.'],['네 번째 전직 바꾸기','44번 카오스 면역을 찍을 때 악몽의 진액으로. 때리면 에너지 보호막이 회복돼요.'],['겁쟁이의 유물 허리띠, 약 36엑잘','카오스 면역을 찍은 뒤에 사요.'],['우물의 심장 주얼, 약 350엑잘부터','"갑옷 에너지 보호막 증가"가 붙은 싼 것. 맨 마지막이에요.']],
+  rows:[['세트 I','겨울의 추위 + 혼령 크리스. 지금 쓰던 그대로','그대로'],['세트 II','자애 + 붉은 부리','432엑잘'],['갑옷, 투구, 장화','에너지 보호막이 제일 높은 것, 저항, 보호막 재충전 속도','벌리는 만큼'],['반지','<b>생명력 흡수</b>가 붙은 것 1개는 꼭. 전령은 무기를 안 쓰니 반지에 있어야 흡수돼요','벌리는 만큼'],['목걸이','정신력 45 이상, 에너지 보호막 최대치. 성유는 설계된 불길(진노 + 절망 + 고립)','벌리는 만큼'],['호신부','태동하는 희망. 보호막이 바로 다시 차요','약 54엑잘']]}],
 C:Object.assign(OLDC,{
  des:['절망','Despair',2,'적의 카오스 저항을 깎아요. 지능 57(9레벨)부터 쓸 수 있는데, 젬 레벨이 낮으면 센 적에게 안 걸려요. 9레벨은 적 레벨 47까지, 12레벨(지능 82)은 61까지예요. 지능이 넉넉해지면 넣어요.',OLDC.des[4],OLDC.des[5]],
  whirl:['칼날 선회','Whirling Blades',1,'부패를 쌓는 주력이에요. 피해보다 맞는 횟수가 중요해서 <b>젬 레벨은 안 올려도 돼요.</b> 낮아야 마나가 덜 들어요.',OLDC.whirl[4],OLDC.whirl[5]],
@@ -279,7 +292,7 @@ C:Object.assign(OLDC,{
  vort:['칼날 소용돌이','Blade Vortex',1,VT+' 이것도 젬 레벨은 낮은 게 좋아요.',OLDC.vort[4],OLDC.vort[5]],
  whirl2:['칼날 선회','Whirling Blades',1,'부패를 쌓는 주력이에요. 젬 레벨은 안 올려도 돼요.',['연쇄 III','갈래','튕겨 쏘기 II','빠른 공격 II'],'도미누스의 장악(약 21엑잘)을 사면 빠른 공격 II와 바꿔요.'],
  bla:['신성 모독 + 시간의 사슬','Blasphemy + Temporal Chains',2,'정신력 60. 주변 적이 느려져서 훨씬 안전해요. 퀄리티를 20%로 올리면 정신력을 덜 먹어요. 절망과 같이 쓰려면 23번 멸망의 속삭임이 필요해요.',['범위 확대 II','의식의 저주']],
- her3:['차율라의 전령 (몽상가의 진노)','Herald of Chayula',2,'전령과 몽상가의 진노 <b>둘 다</b> 세트 2로 맞춰요. 은신처에서 눌러 보고 자애로 바뀌면 된 거예요.',['근접 전투 II','처형 III','치명적인 전령','서리화염','범위 확대 II']],
+ her3:['차율라의 전령 (몽상가의 진노)','Herald of Chayula',2,'전령과 몽상가의 진노 <b>둘 다</b> 세트 II로 맞춰요. 은신처에서 눌러 보고 자애로 바뀌면 된 거예요.',['근접 전투 II','처형 III','치명적인 전령','서리화염','범위 확대 II']],
  tear3:['현실 찢기','Tear Through Reality',2,'자애를 끼면 저절로 생기는 스킬이에요.',['재사용 대기시간 회복 II','새로운 활력 II','근접 전투 II','점화 III']],
  whirl3:['칼날 선회','Whirling Blades',1,'부패를 쌓는 주력이에요.',['도미누스의 장악','연쇄 III','튕겨 쏘기 II','갈래','살아 있는 번개 II']],
  vort3:['칼날 소용돌이','Blade Vortex',1,VT,['빠른 공격 II','내구도 II','살아 있는 번개 II','카오스 조율']],
@@ -295,7 +308,7 @@ G:[{"s": 0, "t": 36931, "n": "충격적인 공격", "e": "공격 피해 25% 증�
 </script>
 <script>
 {
-const $=i=>document.getElementById(i),W=['공통','무기 세트 1','무기 세트 2'],WS=['공통','세트 1','세트 2'],AT=['힘','민첩','지능'];
+const $=i=>document.getElementById(i),W=['공통','무기 세트 I','무기 세트 II'],WS=['공통','세트 I','세트 II'],AT=['힘','민첩','지능'];
 const COL=['#eef1f5','#ffce63','#ab86ff'],DIM=['#79818c','#94793a','#6d58a3'],MC='#20242a',AL=['힘','민','지'],AF=['#ffd3c4','#9deebb','#1d4fb8'],AI=['#16181b','#101a14','#fff'];
 // 능력치 칸: 힘은 네모, 민첩은 마름모, 지능은 동그라미. 글자를 꼭 같이 넣는다
 const at=(a,x,y,r,o=1)=>{const s=`fill="${AF[a]}" stroke="${a===2?'#fff':MC}" stroke-width="${r*.16}"`,q=r*1.36;return `<g opacity="${o}">${a===0?`<rect x="${x-r*.94}" y="${y-r*.94}" width="${r*1.88}" height="${r*1.88}" rx="${r*.14}" ${s}/>`:a===1?`<path d="M${x} ${y-q}L${x+q} ${y}L${x} ${y+q}L${x-q} ${y}Z" stroke-linejoin="round" ${s}/>`:`<circle cx="${x}" cy="${y}" r="${r*1.04}" ${s}/>`}<text x="${x}" y="${y+r*.5}" text-anchor="middle" font-size="${r*1.42}" font-weight="700" fill="${AI[a]}">${AL[a]}</text></g>`};
@@ -361,10 +374,22 @@ const count=()=>[0,1,2].map(w=>Object.values(D.alloc[st]).filter(v=>v===w).lengt
 function side(){const s=P.ST[st],c=count(),t=c[0]+Math.max(c[1],c[2]),n=G.find(g=>g.s<=st&&on(g.t)&&!done.has(g.no));
  $('todoT').textContent=s.t;$('todo').innerHTML=s.l.map(x=>`<li>${x}</li>`).join('');
  $('next').innerHTML=n?`<button class="next w${gw(n)}" data-k="${n.no}"><span class="no">${n.no}</span><span><small>다음에 찍을 번호</small><b>${n.n}</b> <span class="tag w${gw(n)}">${WS[gw(n)]}</span><small>${n.e}</small></span></button>${done.size>P.done.length?'':'<p style="margin-top:8px;font-size:14px;color:var(--soft)">이미 찍은 번호를 아래 <a href="#order">찍는 순서</a>에서 체크하면, 여기에 다음 번호가 나와요.</p>'}`:'<p style="margin-top:14px"><b>이 단계는 다 찍었어요.</b> 위에서 다음 단계를 누르세요.</p>';
- $('pts').innerHTML=W.map((n,w)=>`<div><span>${n}</span><u><s style="width:${c[w]/(w?24:103)*100}%;background:${['var(--soft)','var(--s1)','var(--s2)'][w]}"></s></u><span>${c[w]}${w?' / 24':''}개</span></div>`).join('')+`<p>${s.lv||`다 찍으면 ${t}포인트, 레벨 ${t-23}이에요.`} 세트 1과 2는 포인트 하나로 하나씩 같이 찍혀서, 둘 중 많은 쪽만 세요.</p>`}
+ $('pts').innerHTML=W.map((n,w)=>`<div><span>${n}</span><u><s style="width:${c[w]/(w?24:103)*100}%;background:${['var(--soft)','var(--s1)','var(--s2)'][w]}"></s></u><span>${c[w]}${w?' / 24':''}개</span></div>`).join('')+`<p>${s.lv||`다 찍으면 ${t}포인트, 레벨 ${t-23}이에요.`} 세트 I과 II는 포인트 하나로 하나씩 같이 찍혀서, 둘 중 많은 쪽만 세요.</p>`}
 function lists(){const L=G.filter(g=>g.s===st);$('orderP').innerHTML=P.ST[st].o||P.o;
- $('lists').innerHTML=L.map(g=>{const w=gw(g),d=done.has(g.no);return `<li class="w${w}${d?' done':''}"><button data-k="${g.no}"><span class="no">${g.no}</span><span><b>${g.n}</b> ${w?`<span class="tag w${w}">${WS[w]}</span>`:''}<small>${g.e}</small><small>${cnt(g)}</small></span></button><label><input type="checkbox" id="c${g.no}" data-c="${g.no}"${d?' checked':''}>찍었어요</label></li>`}).join('');
+ $('lists').innerHTML=L.map(g=>{const w=gw(g),d=done.has(g.no);return `<li class="w${w}${d?' done':''}"><button data-k="${g.no}"><span class="no">${g.no}</span><span><b>${g.n}</b> <span class="tag w${w}">${WS[w]}</span><small>${g.e}</small><small>${cnt(g)}</small></span></button><label><input type="checkbox" id="c${g.no}" data-c="${g.no}"${d?' checked':''}>찍었어요</label></li>`}).join('');
  const b=P.ST[st].back;$('backS').hidden=!b;if(b)$('back').innerHTML=`<h2>${b.t}</h2><p>${b.p}</p><ol class="flow cols two" style="gap:0 34px">${b.l.map((x,i)=>`<li><span class="no">${i+1}</span><b>${x[0]}</b><p>${x[1]}</p></li>`).join('')}</ol>`}
+function sets(){const S=P.SET,c=count(),V=G.map(g=>({g,on:g.ids.filter(on)})).filter(v=>v.on.length),sk=w=>P.SK[st].filter(k=>P.C[k][2]===w).map(k=>P.C[k][0]);
+ const H='<h2>무기 1번과 2번에 찍을 것</h2>';
+ if(!c[1]&&!c[2]){$('setB').innerHTML=H+`<p>이 단계는 세트로 나눌 칸이 없어요. ${c[0]}칸 전부 공통으로 찍어요.</p>${S.n[st]?`<p class="pick">${S.n[st]}</p>`:''}`;return}
+ const box=w=>{const L=V.map(v=>({...v,I:v.on.filter(i=>wof(i)===w)})).filter(v=>v.I.length);
+  return `<div class="set s${w}"><div class="sh"><span class="rn" aria-hidden="true">${'I'.repeat(w)}</span><span><b>무기 ${w}번 = 세트 ${'I'.repeat(w)}</b><small>${S.r[w-1]}. ${S.d[w-1]}</small></span></div>
+  <h3>패시브 ${c[w]}칸</h3><ul class="sl">${L.map(({g,on:A,I})=>{const m=I.length<A.length,q={};if(m)I.forEach(i=>q[by[i].n]=(q[by[i].n]||0)+1);return `<li><button data-k="${g.no}"><span class="no">${g.no}</span><span><b>${g.n}</b>${g.s===st&&st?' <span class="tag">이번 단계</span>':''}${m?`<small>${A.length}칸 중 이것만: ${Object.entries(q).map(([n,k])=>n+(k>1?` ${k}칸`:'')).join(', ')}</small>`:''}</span></button><span>${I.length}칸</span></li>`}).join('')}</ul>
+  <h3>스킬 (${'I'.repeat(w)}만 체크)</h3><p>${sk(w).join(', ')}</p><h3>무기</h3><p>${S.w[st][w-1]}</p></div>`};
+ const com=V.filter(v=>v.on.every(i=>!wof(i))).map(v=>v.g.no);
+ $('setB').innerHTML=H+`<p>${P.ST[st].b} 단계까지 다 찍었을 때예요. 번호를 누르면 지도에서 보여 줘요.</p>${S.n[st]?`<p class="pick">${S.n[st]}</p>`:''}<div class="sets">${box(1)}${box(2)}</div>
+ <div class="com"><b>공통으로 찍을 번호</b><span>${com.join(', ')}번</span><b>공통 스킬 (I, II 둘 다 체크)</b><span>${sk(0).join(', ')}</span></div>
+ <h3 class="gap">게임에서 이렇게 나눠요</h3><ol class="t"><li><b>무기:</b> ${S.h[st]}</li><li><b>패시브:</b> 패시브 창 오른쪽 위에서 <b>I</b>이나 <b>II</b>를 먼저 고르고 찍어요. 공통은 아무것도 안 고르고 찍어요. 잘못 찍은 칸은 되돌린 뒤 다시 찍어야 옮겨져요.</li><li><b>스킬:</b> 스킬 창에서 I, II 체크를 위 표대로 맞춰요. 하나만 체크해야 스킬을 쓸 때 무기가 저절로 바뀌어요.</li></ol>
+ <p class="note">포인트 하나로 세트 I에 한 칸, 세트 II에 한 칸을 같이 찍어요. 그래서 ${c[1]}칸과 ${c[2]}칸을 다 찍어도 ${Math.max(c[1],c[2])}포인트만 들어요. 한 세트에는 지금까지 받은 무기 세트 포인트만큼만 찍을 수 있어요. 3막까지 다 받으면 12개, 끝까지 받으면 24개예요.</p>`}
 function gear(){const g=P.GEAR[st];$('gearB').innerHTML=`<h2>${g.t}</h2><p>${g.p}</p><ol class="rank">${g.r.map((x,i)=>`<li><b>${i+1}. ${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ol><table class="stack"><thead><tr><th>부위</th><th>이런 옵션을 봐요</th><th>가격 기준</th></tr></thead><tbody>${g.rows.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>${g.f?`<p style="margin-top:14px;font-size:14px;color:var(--soft)">${g.f}</p>`:''}`}
 function skills(){$('sk').innerHTML=P.SK[st].map(k=>{const c=P.C[k];return `<div class="sk"><div><h3>${c[0]} ${c[2]?`<span class="tag w${c[2]}">${W[c[2]]}</span>`:''}</h3><span class="en">${c[1]}</span><p>${c[3]}</p></div><div>${c[4].length?`<ul class="sup">${c[4].map(n=>{const v=P.S[n];return `<li><i aria-label="${AT['sdn'.indexOf(v[0])]}">${atI('sdn'.indexOf(v[0]))}</i><div><b>${n}</b> <span>${+v[1]?`등급 ${v[1]}, `:''}${v.slice(2)}</span></div></li>`}).join('')}</ul>`:'<p>보조 젬 없이 써도 돼요.</p>'}${c[5]?`<p>${c[5]}</p>`:''}</div></div>`}).join('')}
 function asc(){const A=D.asc,B={};A.nodes.forEach(n=>B[n[0]]=n);const X=A.nodes.map(n=>n[1]),Y=A.nodes.map(n=>n[2]),x0=Math.min(...X)-420,x1=Math.max(...X)+420,y0=Math.min(...Y)-190,y1=Math.max(...Y)+240,no={};const last=(P.ASC4||[])[st];(last?[...A.order.slice(0,3),last.o]:A.order).forEach((o,k)=>o.forEach(i=>no[i]=k+1));if(last){const L=$('asc4');L.querySelector('b').textContent=last.t;L.querySelector('em').textContent=last.w;L.querySelector('p').innerHTML=last.p}
@@ -376,11 +401,11 @@ function asc(){const A=D.asc,B={};A.nodes.forEach(n=>B[n[0]]=n);const X=A.nodes.
 const KL=(w,d)=>{const c=(d?DIM:COL)[w];return ico(`<rect x="-24" y="-10" width="48" height="20" rx="4" fill="${MC}"/>`+(w===2?`<path d="M-20 -2.2h40M-20 2.2h40" stroke="${c}" stroke-width="2"/><circle r="4.6" fill="${MC}" stroke="${c}" stroke-width="2.4"/><path d="M12 -8.6v5M15.6 -8.6v5" stroke="#fff" stroke-width="1.8"/>`:`<path d="M-20 0h40" stroke="${c}" stroke-width="3"/><circle r="5" fill="${c}"/>${w?'<path d="M14 -8.6v5" stroke="#fff" stroke-width="1.8"/>':''}`),48)};
 function show(i){st=i;put(P.key+'-stage2',i);sel=null;tip.hidden=true;hover=null;document.querySelectorAll('#stages button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
  $('key').innerHTML=`${AT.map((t,k)=>Object.keys(D.alloc[st]).some(i=>D.attr[i]===k)?`<span>${atI(k)}${t} 칸</span>`:'').join('')}<span>${KL(0)}공통</span>${count()[1]||count()[2]?`<span>${KL(1)}${P.w1}</span><span>${KL(2)}${P.w2}</span>`:''}<span>${KL(0,1)}이미 찍은 곳 (흐리게)</span>${gone().length?'<span style="color:var(--str)">✕ 되돌릴 곳</span>':''}`;
- side();lists();gear();skills();asc();fit()}
+ side();lists();sets();gear();skills();asc();fit()}
 const jump=no=>{const g=G[no-1];sel=g;const n=by[g.t];go(n.x,n.y,Math.min(sc,11));$('mapS').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('stages').innerHTML=P.ST.map((s,i)=>`<button id="stage${i}" data-s="${i}">${s.b}<span>${s.s}</span></button>`).join('');
 $('stages').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.s)};
-$('lists').onclick=$('next').onclick=e=>{const b=e.target.closest('[data-k]');if(b)jump(+b.dataset.k)};
+$('lists').onclick=$('next').onclick=$('setB').onclick=e=>{const b=e.target.closest('[data-k]');if(b)jump(+b.dataset.k)};
 $('lists').onchange=e=>{const k=+e.target.dataset.c;if(!k)return;e.target.checked?done.add(k):done.delete(k);put(P.key+'-done',[...done].join());e.target.closest('li').classList.toggle('done',e.target.checked);const l=map.scrollLeft,t=map.scrollTop;draw();map.scrollLeft=l;map.scrollTop=t;side()};
 $('zin').onclick=()=>zoomMid(1/1.45);$('zout').onclick=()=>zoomMid(1.45);$('zfit').onclick=()=>{sel=null;fit()};
 map.addEventListener('wheel',e=>{const s=sc*(e.deltaY>0?1.22:1/1.22),n=lim(s);if(Math.abs(n-sc)<.01)return;e.preventDefault();zoomAt(e.clientX,e.clientY,n);over(e.clientX,e.clientY)},{passive:false});
