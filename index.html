@@ -25,6 +25,8 @@ h3{font-size:18px;line-height:1.35;margin:0 0 6px}
 p{margin:0;max-width:70ch}h2+p{margin-top:8px;color:var(--soft)}
 a{color:var(--acc)}
 header.band{padding-block:24px 14px}header p{margin-top:8px;color:var(--soft)}
+.char{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:none}header .char{margin-top:14px;font-size:14px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--acc);color:var(--on);font-weight:700;font-size:15px;text-decoration:none}.go:hover{text-decoration:underline}
 .jump{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:8px}.jump a{padding:9px 0;font-weight:500;font-size:15px}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -85,6 +87,7 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 <header class="band"><div class="in">
 <h1>단검 차율라 안내서</h1>
 <p>많이 때려서 부패를 쌓고, 차율라의 전령으로 한 번에 터뜨려요. 단계를 누르면 지도, 장비, 스킬이 같이 바뀌어요.</p>
+<p class="char"><a class="go" href="https://poe.ninja/ko/poe2/profile/GomDoReeeeeeeeeeeeeeeee-4404/conquerorsofwraeclast/character/%EA%B3%B0%EB%8F%8C%EC%8A%A4%ED%82%A4%EC%9D%B4" target="_blank" rel="noopener noreferrer">캐릭터 보기 (poe.ninja)</a><span>게임에서 캐릭터 선택 화면에 나갔다 오면 몇 분 안에 새 장비로 바뀌어요.</span></p>
 <nav class="jump" aria-label="바로 가기"><a href="#mapS">패시브</a><a href="#ascS">전직</a><a href="#order">찍는 순서</a><a href="#gear">장비</a><a href="#skills">스킬</a><a href="#play">조작</a><a href="#help">안 될 때</a></nav>
 </div></header>
 <nav class="stage" aria-label="단계 고르기"><div class="in" id="stages"></div></nav>
@@ -124,7 +127,7 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 <h2>손은 이렇게 움직여요</h2>
 <div class="cols two">
 <div><h3>맵 돌 때</h3><ol class="t"><li>연막으로 숨어요. 은신 중에 쓰면 단검이 훨씬 많이 나가요.</li><li>칼날 선회로 무리를 뚫고 지나가요.</li><li>몽상가의 진노로 터뜨려요. 폭발이 부패한 적 사이로 이어져요.</li><li>한 번에 안 죽는 희귀 몹에게만 칼날 소용돌이를 써요. 모인 칼날은 두른 채로 다음 무리에 가면 돼요.</li></ol></div>
-<div><h3>보스 잡을 때</h3><ol class="t"><li>연막, 칼날 선회, 칼날 소용돌이 순서로 써요. 주위를 도는 칼날이 40개를 넘을 때까지 모아요.</li><li>보스 생명력이 5%쯤 빠지면 저주받은 자의 속삭임, 절망, 전쟁 깃발을 차례로 써요.</li><li>연막으로 다시 숨어서 몽상가의 진노로 터뜨려요.</li></ol></div>
+<div><h3>보스 잡을 때</h3><ol class="t"><li>전쟁 깃발을 꽂을 수 있으면 먼저 꽂아요. 공격 속도가 올라서 칼날이 더 빨리 모여요.</li><li>연막, 칼날 선회, 칼날 소용돌이 순서로 써요. <b>칼날이 20개쯤에서 안 늘면 칼날 선회를 한 번 더</b> 쓰고 이어서 모아요. 40개를 넘기면 돼요.</li><li>보스 생명력이 5%쯤 빠지면 저주받은 자의 속삭임, 절망을 차례로 써요.</li><li>연막으로 다시 숨어서 몽상가의 진노로 터뜨려요.</li></ol></div>
 </div>
 <h3 style="margin-top:26px">무기 세트</h3>
 <p>차율라의 전령과 저주받은 자의 속삭임만 세트 2, 나머지는 세트 1이에요. 자애를 사기 전에는 장비 창의 세트 표시(I)를 오른쪽 클릭해서 단검 두 개를 두 세트에서 같이 써요.</p>
@@ -139,7 +142,7 @@ footer{font-size:14px;color:var(--soft)}footer p{max-width:88ch}footer p+p{margi
 <section class="band" id="help"><div class="in">
 <h2>뭔가 이상할 때</h2>
 <div class="cols two">
-<dl style="margin-top:0"><dt>스킬이 회색이에요</dt><dd>능력치가 모자라거나 단검을 안 든 거예요. 스킬에 마우스를 올려 모자란 능력치를 보고, 능력치 칸이나 반지, 목걸이에서 채워요.</dd><dt>터뜨려도 약해요</dt><dd>때린 횟수가 부족한 거예요. 칼날 소용돌이를 더 오래 돌리고, 치명적인 전령과 카오스 조율이 차율라의 전령에 끼워져 있는지 봐요.</dd></dl>
+<dl style="margin-top:0"><dt>스킬이 회색이에요</dt><dd>능력치가 모자라거나 단검을 안 든 거예요. 스킬에 마우스를 올려 모자란 능력치를 보고, 능력치 칸이나 반지, 목걸이에서 채워요.</dd><dt>칼날이 너무 천천히 모여요</dt><dd>공격 한 번에 칼날이 하나씩 모여서, 공격 속도가 곧 모으는 속도예요. 13번 깊은 무아지경을 찍고, 단검을 바꿀 때도 공격 속도부터 봐요. 버튼은 짧게 끊지 말고 쭉 눌러요. 꿰뚫기를 하나 더 뽑는 확률 칸은 찍지 마세요. 칼날이 2개가 되지 않고 센 칼날 1개로 합쳐져요.</dd><dt>칼날이 20개쯤에서 멈춰요</dt><dd>적 하나에 꿰뚫기는 20개까지만 박혀요. 다 뽑아 쓴 거니까 칼날 선회로 다시 박아요.</dd><dt>터뜨려도 약해요</dt><dd>때린 횟수가 부족한 거예요. 칼날 소용돌이를 더 오래 돌리고, 치명적인 전령과 카오스 조율이 차율라의 전령에 끼워져 있는지 봐요.</dd></dl>
 <dl style="margin-top:0"><dt>몽상가의 진노가 안 보여요</dt><dd>차율라의 전령 안에 같이 들어 있어요. 스킬 창에서 전령을 켜고 단축키에 놓아요. 그래도 없으면 전직 칸을 빼고, 나갔다 들어와서 다시 찍어요.</dd><dt>자애를 꼈는데 점화가 안 걸려요</dt><dd>위축되는 분해를 아직 안 뺐거나, 전령이나 몽상가의 진노 가운데 하나가 세트 1에 있는 거예요.</dd></dl>
 </div></div></section>
 <footer class="band pale"><div class="in">
